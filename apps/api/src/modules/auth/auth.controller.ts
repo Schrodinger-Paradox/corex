@@ -2,8 +2,13 @@ import type { Request, Response } from 'express';
 import { env } from '../../config/env.js';
 import { ok, created, E } from '../../utils/apiResponse.js';
 import * as authService from './auth.service.js';
-import { refreshLifetime } from '@corex/shared';
 import type { Role } from '@corex/shared';
+
+// Inlined from @corex/shared
+function refreshLifetime(roles: Role[]): number {
+  const isAdmin = roles.some(r => ['SA', 'CA', 'SEC'].includes(r));
+  return isAdmin ? 12 * 60 * 60 : 7 * 24 * 60 * 60;
+}
 
 const COOKIE_OPTIONS = {
   httpOnly:  true,

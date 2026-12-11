@@ -8,8 +8,14 @@ import { SessionModel } from './session.model.js';
 import { PasswordResetModel } from './passwordReset.model.js';
 import { env } from '../../config/env.js';
 import { logger } from '../../utils/logger.js';
-import { refreshLifetime, type Role } from '@corex/shared';
+import type { Role } from '@corex/shared';
 import type { JwtPayload } from '../../middleware/authenticate.js';
+
+// Inlined from @corex/shared to avoid ESM resolution issues with tsx + workspaces
+function refreshLifetime(roles: Role[]): number {
+  const isAdmin = roles.some(r => ['SA', 'CA', 'SEC'].includes(r));
+  return isAdmin ? 12 * 60 * 60 : 7 * 24 * 60 * 60;
+}
 
 const ACCESS_TTL  = 15 * 60; // 15 minutes
 const LOCK_WINDOW = 15 * 60 * 1000; // 15 min ms
