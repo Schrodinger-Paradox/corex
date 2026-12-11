@@ -6,8 +6,8 @@
   "main": "./dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
+    "build": "echo 'API runs via tsx — no compile step needed'",
+    "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --ext .ts",
     "test": "vitest run",
@@ -30,7 +30,8 @@
     "qrcode": "^1.5.4",
     "node-cron": "^3.0.3",
     "nodemailer": "^6.9.14",
-    "axios": "^1.7.3"
+    "axios": "^1.7.3",
+    "tsx": "^4.17.0"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.7",

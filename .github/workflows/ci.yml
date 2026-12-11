@@ -36,8 +36,8 @@ jobs:
         env:
           CI: true
 
-      - name: Build (API + Web)
-        run: npm run build --workspace=apps/api && npm run build --workspace=apps/web
+      - name: Build (Web only — API runs via tsx)
+        run: npm run build --workspace=packages/shared && npm run build --workspace=apps/web
         env:
           # Fake env for build — real values come from Render secrets
           NODE_ENV:            production
