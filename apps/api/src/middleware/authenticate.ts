@@ -2,7 +2,7 @@ import type { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { E } from '../utils/apiResponse.js';
-import type { Role } from '@corex/shared';
+import type { Role } from '../../../../packages/shared/src/index.ts';
 
 export interface JwtPayload {
   sub:        string;   // user id

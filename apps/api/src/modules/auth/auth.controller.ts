@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 import { env } from '../../config/env.js';
 import { ok, created, E } from '../../utils/apiResponse.js';
 import * as authService from './auth.service.js';
-import type { Role } from '@corex/shared';
+import type { Role } from '../../../../../packages/shared/src/index.ts';
 
 // Inlined from @corex/shared
 function refreshLifetime(roles: Role[]): number {
