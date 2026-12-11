@@ -4,9 +4,10 @@ import { getHomeForRoles } from './roleRoutes.ts';
 import ProtectedRoute from './ProtectedRoute.tsx';
 
 // Auth pages
-import LoginPage         from '../features/auth/LoginPage.tsx';
-import FirstLoginPage    from '../features/auth/FirstLoginPage.tsx';
+import LoginPage          from '../features/auth/LoginPage.tsx';
+import FirstLoginPage     from '../features/auth/FirstLoginPage.tsx';
 import ForgotPasswordPage from '../features/auth/ForgotPasswordPage.tsx';
+import WelcomePage        from '../features/welcome/WelcomePage.tsx';
 
 // Error pages
 import Page403 from '../components/errors/Page403.tsx';
@@ -19,11 +20,11 @@ import DashboardShell from '../components/layout/DashboardShell.tsx';
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
   if (isLoading) return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50">
-      <div className="w-8 h-8 rounded-full border-4 border-[#1a5f7a] border-t-transparent animate-spin" />
+    <div className="min-h-screen flex items-center justify-center bg-[#0d3f52]">
+      <div className="w-8 h-8 rounded-full border-4 border-white/30 border-t-white animate-spin" />
     </div>
   );
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/welcome" replace />;
   return <Navigate to={getHomeForRoles(user.roles)} replace />;
 }
 
@@ -31,6 +32,7 @@ export default function AppRouter() {
   return (
     <Routes>
       {/* Public */}
+      <Route path="/welcome"         element={<WelcomePage />} />
       <Route path="/login"           element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/403"             element={<Page403 />} />

@@ -27,7 +27,6 @@
     @apply outline-2 outline-offset-2 outline-primary;
   }
 
-  /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     * {
       animation-duration: 0.01ms !important;
@@ -36,12 +35,23 @@
   }
 }
 
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px);  }
+  50%       { transform: translateY(-8px); }
+}
+
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors
            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
            disabled:pointer-events-none disabled:opacity-50;
-    min-height: 44px; /* WCAG touch target */
+    min-height: 44px;
   }
 
   .btn-primary {
