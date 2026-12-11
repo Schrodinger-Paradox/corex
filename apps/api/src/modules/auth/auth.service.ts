@@ -8,7 +8,7 @@ import { SessionModel } from './session.model.js';
 import { PasswordResetModel } from './passwordReset.model.js';
 import { env } from '../../config/env.js';
 import { logger } from '../../utils/logger.js';
-import type { Role } from '../../../../../packages/shared/src/index.ts';
+import type { Role } from '../../../../../packages/shared/src/roles.ts';
 import type { JwtPayload } from '../../middleware/authenticate.js';
 
 // Inlined from @corex/shared to avoid ESM resolution issues with tsx + workspaces

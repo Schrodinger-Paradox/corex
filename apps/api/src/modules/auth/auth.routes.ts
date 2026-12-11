@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { validateBody } from '../../middleware/validate.js';
 import { authenticate } from '../../middleware/authenticate.js';
-import { LoginSchema, ForgotPasswordSchema, ResetPasswordSchema, FirstLoginSchema, TotpSetupVerifySchema } from '../../../../../packages/shared/src/index.ts';
+import { LoginSchema, ForgotPasswordSchema, ResetPasswordSchema, FirstLoginSchema, TotpSetupVerifySchema } from '../../../../../packages/shared/src/schemas/auth.ts';
 import * as ctrl from './auth.controller.js';
 
 const router = Router();

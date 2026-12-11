@@ -1,5 +1,5 @@
 import mongoose, { Schema, type Document } from 'mongoose';
-import type { Role } from '../../../../../packages/shared/src/index.ts';
+import type { Role } from '../../../../../packages/shared/src/roles.ts';
 
 export interface IUser extends Document {
   _id:            mongoose.Types.ObjectId;
