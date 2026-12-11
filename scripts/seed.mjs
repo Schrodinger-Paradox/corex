@@ -15,7 +15,6 @@
  * All passwords: Corex@2024  (must be changed in production)
  */
 
-import 'dotenv/config';
 import mongoose from 'mongoose';
 import argon2 from 'argon2';
 
@@ -26,7 +25,7 @@ if (!process.env.MONGODB_URI) {
 await mongoose.connect(process.env.MONGODB_URI);
 console.log('Connected to MongoDB');
 
-const DEFAULT_PASSWORD = 'Corex@2024';
+const DEFAULT_PASSWORD = process.env.DEMO_PASSWORD ?? 'Codex2026';
 const hash = await argon2.hash(DEFAULT_PASSWORD, { type: argon2.argon2id });
 
 // ── Schema definitions (minimal, matches models) ──────────────────────────
@@ -67,9 +66,13 @@ const BatchScheduleSchema = new mongoose.Schema({
 const BatchSchedule = mongoose.models.BatchSchedule ?? mongoose.model('BatchSchedule', BatchScheduleSchema);
 
 // ── Clear existing demo data ──────────────────────────────────────────────
+// Drop collections entirely so stale indexes don't cause conflicts
 await Promise.all([
-  Dept.deleteMany({}), User.deleteMany({}),
-  Room.deleteMany({}), Class.deleteMany({}), BatchSchedule.deleteMany({}),
+  mongoose.connection.db.dropCollection('departments').catch(() => {}),
+  mongoose.connection.db.dropCollection('users').catch(() => {}),
+  mongoose.connection.db.dropCollection('rooms').catch(() => {}),
+  mongoose.connection.db.dropCollection('classes').catch(() => {}),
+  mongoose.connection.db.dropCollection('batchschedules').catch(() => {}),
 ]);
 console.log('Cleared existing data');
 
@@ -107,7 +110,7 @@ const deptCodes    = ['csai', 'math', 'engl', 'comm', 'phys'];
 const deptNames    = ['CS-AI', 'Math', 'English', 'Commerce', 'Physics'];
 const deptLastnames = ['Sharma', 'Rajan', 'Kumar', 'Nair', 'Pillai'];
 
-const hodIds: Record<string, mongoose.Types.ObjectId> = {};
+const hodIds = {};
 
 for (let i = 0; i < depts.length; i++) {
   const dept     = depts[i];
@@ -167,7 +170,7 @@ for (let i = 0; i < depts.length; i++) {
 }
 
 // ── Batch schedule: 3rd year BSc CS with AI → 9-to-4 ─────────────────────
-const csaiDept = depts.find(d => d.code === 'CSAI')!;
+const csaiDept = depts.find(d => d.code === 'CSAI');
 await BatchSchedule.create({
   departmentId: csaiDept._id, year: 3, section: 'A',
   shiftType: 'NINE_TO_FOUR', shiftStart: '09:00', shiftEnd: '16:00',
@@ -206,7 +209,7 @@ console.log('Test SA account: testadmin@sdnbvc.edu.in / Corex@2024');
 // Summary
 const userCount = await User.countDocuments();
 console.log(`\n✅ Seed complete. Total users: ${userCount}`);
-console.log('\nTest accounts (all password: Corex@2024):');
+console.log('\nTest accounts (all password: Codex2026):');
 console.log('  SA:      testadmin@sdnbvc.edu.in');
 console.log('  CA:      admin@sdnbvc.edu.in');
 console.log('  HOD(CS): hod.csai@sdnbvc.edu.in');
