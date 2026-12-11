@@ -1,0 +1,7 @@
+{
+  "resolve": {
+    "paths": {
+      "@corex/shared": ["../../packages/shared/src/index.ts"]
+    }
+  }
+}

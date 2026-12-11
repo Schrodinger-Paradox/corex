@@ -17,7 +17,7 @@
  *   campus     all records on campus
  */
 
-import type { Role } from './roles.js';
+import type { Role } from './roles';
 
 export type Perm  = 'M' | 'A' | 'C' | 'V' | 'X' | '-';
 export type Scope = 'own' | 'class' | 'dept' | 'assigned' | 'campus';
