@@ -17,7 +17,12 @@ import Page500 from '../components/errors/Page500.tsx';
 import DashboardShell from '../components/layout/DashboardShell.tsx';
 
 function HomeRedirect() {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+  if (isLoading) return (
+    <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="w-8 h-8 rounded-full border-4 border-[#1a5f7a] border-t-transparent animate-spin" />
+    </div>
+  );
   if (!user) return <Navigate to="/login" replace />;
   return <Navigate to={getHomeForRoles(user.roles)} replace />;
 }
