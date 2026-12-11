@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary:    #1a5f7a;
+    --color-accent:     #e8a020;
+    --color-surface:    #ffffff;
+    --color-muted:      #f4f7f9;
+    --color-border:     #e1e8ed;
+    --color-text:       #111827;
+    --color-text-muted: #6b7280;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-surface-muted text-gray-900;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
+    min-height: 44px; /* WCAG touch target */
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-600 focus-visible:outline-primary;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-primary border border-primary hover:bg-primary-50 focus-visible:outline-primary;
+  }
+
+  .btn-danger {
+    @apply btn bg-status-error text-white hover:opacity-90 focus-visible:outline-status-error;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-surface-border bg-white px-3 py-2 text-sm
+           placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20
+           disabled:bg-surface-muted disabled:cursor-not-allowed;
+    min-height: 44px;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+
+  .card {
+    @apply bg-white rounded-lg border border-surface-border p-4 shadow-sm;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+}
