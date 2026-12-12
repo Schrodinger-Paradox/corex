@@ -1,0 +1,3 @@
+# keep dist in git so Render can serve without rebuilding
+# node_modules only
+node_modules/

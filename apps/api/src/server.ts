@@ -31,14 +31,14 @@ app.use(helmet({
     directives: {
       defaultSrc:  ["'self'"],
       scriptSrc:   ["'self'"],
-      styleSrc:    ["'self'", "'unsafe-inline'"],  // Tailwind inline styles
+      styleSrc:    ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+      fontSrc:     ["'self'", 'https://fonts.gstatic.com'],
       imgSrc:      ["'self'", 'data:', 'https://res.cloudinary.com', 'https://*.tile.openstreetmap.org'],
       connectSrc:  ["'self'", 'https://api.cloudinary.com', 'wss:'],
       frameSrc:    ["'none'"],
       objectSrc:   ["'none'"],
     },
   },
-  // permissionsPolicy is not in Helmet's types but is passed through as a header
 }));
 
 // ── Logging ────────────────────────────────────────────────────────────────
