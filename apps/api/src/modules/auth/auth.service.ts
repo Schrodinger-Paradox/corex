@@ -18,8 +18,8 @@ function refreshLifetime(roles: Role[]): number {
 }
 
 const ACCESS_TTL  = 15 * 60; // 15 minutes
-const LOCK_WINDOW = 15 * 60 * 1000; // 15 min ms
-const MAX_ATTEMPTS = 5;
+const LOCK_WINDOW  = 5 * 60 * 1000;  // 5 min (demo-friendly)
+const MAX_ATTEMPTS = 10;              // 10 attempts before lock
 
 // ── Token helpers ───────────────────────────────────────────────────────────
 
